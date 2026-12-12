@@ -441,7 +441,7 @@ class UserSettings(val context: Context) {
             getRestrictions,
             prefs,
             UserSettingsKeys.WebLifecycle.RESET_ON_LAUNCH,
-            false,
+            true,
         )
     var resetOnInactivitySeconds by
         intPref(
@@ -465,7 +465,7 @@ class UserSettings(val context: Context) {
             getRestrictions,
             prefs,
             UserSettingsKeys.WebLifecycle.DIM_SCREEN_ON_INACTIVITY_SECONDS,
-            0,
+            60,
             min = 0,
             max = Constants.MAX_INT_SETTING,
         )
@@ -482,7 +482,7 @@ class UserSettings(val context: Context) {
             getRestrictions,
             prefs,
             UserSettingsKeys.WebLifecycle.REFRESH_ON_LOADING_ERROR_INTERVAL_SECONDS,
-            0,
+            10,
             min = 0,
             max = Constants.MAX_INT_SETTING,
         )
@@ -525,7 +525,7 @@ class UserSettings(val context: Context) {
             getRestrictions,
             prefs,
             UserSettingsKeys.Appearance.IMMERSIVE_MODE,
-            ImmersiveModeOption.ONLY_WHEN_LOCKED.name,
+            ImmersiveModeOption.ALWAYS_ON.name,
             fromString = ImmersiveModeOption::fromString,
         )
     var blockedMessage by
@@ -579,7 +579,7 @@ class UserSettings(val context: Context) {
             getRestrictions,
             prefs,
             UserSettingsKeys.Device.KEEP_SCREEN_ON,
-            false,
+            true,
         )
     var rotation by
         stringEnumPref(
@@ -827,14 +827,14 @@ class UserSettings(val context: Context) {
             getRestrictions,
             prefs,
             UserSettingsKeys.Mqtt.USE_FOREGROUND_SERVICE,
-            false,
+            true,
         )
     var mqttHomeAssistantEnabled by
         booleanPref(
             getRestrictions,
             prefs,
             UserSettingsKeys.Mqtt.HomeAssistant.ENABLED,
-            false,
+            true,
         )
     var mqttHomeAssistantDiscoveryPrefix by
         stringPref(

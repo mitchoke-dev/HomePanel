@@ -30,11 +30,11 @@ android {
     defaultConfig {
         testInstrumentationRunner =
             "uk.nktnet.webviewkiosk.r8.R8RuntimeInstrumentation"
-        applicationId = "uk.nktnet.webviewkiosk"
+        applicationId = "io.github.mitchokedev.homepanel"
         minSdk = 21
         targetSdk = 37
-        versionCode = 144
-        versionName = "0.26.29"
+        versionCode = 1
+        versionName = "0.1"
         buildConfigField("int", "MIN_SDK_VERSION", "$minSdk")
     }
 
