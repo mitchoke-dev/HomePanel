@@ -1,0 +1,64 @@
+name: HomePanel Preview APK
+
+on:
+  push:
+    branches:
+      - homepanel-v0.1
+      - main
+    paths:
+      - 'app/**'
+      - 'adblock/**'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - '.github/workflows/homepanel-preview.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homepanel-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+      - name: Setup JetBrains JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: jetbrains
+          java-version: 21
+          java-package: jdk
+          cache: gradle
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build installable preview APK
+        run: sh gradlew :app:assembleDebug --stacktrace
+      - name: Collect versioned APK
+        run: |
+          mkdir -p build/homepanel
+          cp app/build/outputs/apk/debug/app-debug.apk build/homepanel/HomePanel-v0.1-preview.apk
+          (cd build/homepanel && sha256sum HomePanel-v0.1-preview.apk > SHA256SUMS.txt)
+      - name: Upload preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: HomePanel-v0.1-preview
+          path: build/homepanel/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run Android 5 and 6 compatibility tests
+        run: sh gradlew :app:testLegacyUnitTest --stacktrace
+      - name: Upload legacy test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: HomePanel-legacy-test-results
+          path: app/build/test-results/testLegacyUnitTest/
+          if-no-files-found: ignore
